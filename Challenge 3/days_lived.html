@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge 5: How Many Days Have You Lived?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 1.1em;
+        }
+
+        input[type="date"] {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1.1em;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin: 20px 0;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        .results {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .result-label {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+        }
+
+        .result-value {
+            font-size: 1.5em;
+            color: #667eea;
+            font-weight: 700;
+            margin-top: 5px;
+        }
+
+        .fun-facts {
+            background: #e8f2ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .fun-facts h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .fact-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+
+        .error {
+            background: #ffe6e6;
+            color: #d63031;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error.show {
+            display: block;
+        }
+
+        .current-date {
+            background: #e8f5e8;
+            color: #2d5a2d;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>⏰ Days Lived Calculator</h1>
+        <p class="subtitle">Challenge 5: Discover how many days and seconds you've been alive!</p>
+        
+        <div class="current-date" id="currentDate"></div>
+        
+        <form id="birthDateForm">
+            <div class="form-group">
+                <label for="birthDate">Enter your date of birth:</label>
+                <input type="date" id="birthDate" name="birthDate" required>
+            </div>
+            
+            <button type="submit" class="calculate-btn">Calculate My Days Lived</button>
+        </form>
+        
+        <div class="error" id="errorMessage"></div>
+        
+        <div class="results" id="results">
+            <h2>Your Life Statistics</h2>
+            
+            <div class="result-item">
+                <div class="result-label">Days Lived:</div>
+                <div class="result-value" id="daysLived">0</div>
+            </div>
+            
+            <div class="result-item">
+                <div class="result-label">Seconds Lived:</div>
+                <div class="result-value" id="secondsLived">0</div>
+            </div>
+            
+            <div class="fun-facts">
+                <h3>Fun Facts About Your Life</h3>
+                <div class="fact-item">
+                    <span>Years lived:</span>
+                    <span id="yearsLived">0</span>
+                </div>
+                <div class="fact-item">
+                    <span>Weeks lived:</span>
+                    <span id="weeksLived">0</span>
+                </div>
+                <div class="fact-item">
+                    <span>Hours lived:</span>
+                    <span id="hoursLived">0</span>
+                </div>
+                <div class="fact-item">
+                    <span>Minutes lived:</span>
+                    <span id="minutesLived">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Display current date
+        function displayCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = 
+                `Today is: ${now.toLocaleDateString('en-US', options)}`;
+        }
+
+        // Calculate days lived
+        function calculateDaysLived(birthDate) {
+            const today = new Date();
+            const birth = new Date(birthDate);
+            
+            // Check if birth date is valid and not in the future
+            if (birth > today) {
+                throw new Error('Birth date cannot be in the future!');
+            }
+            
+            if (isNaN(birth.getTime())) {
+                throw new Error('Please enter a valid date!');
+            }
+            
+            // Calculate difference in milliseconds
+            const diffTime = today - birth;
+            
+            // Convert to days
+            const daysLived = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            // Calculate seconds lived
+            const secondsLived = daysLived * 24 * 60 * 60;
+            
+            return {
+                days: daysLived,
+                seconds: secondsLived,
+                years: daysLived / 365.25, // Account for leap years
+                weeks: Math.floor(daysLived / 7),
+                hours: daysLived * 24,
+                minutes: daysLived * 24 * 60
+            };
+        }
+
+        // Format large numbers with commas
+        function formatNumber(num) {
+            return num.toLocaleString();
+        }
+
+        // Handle form submission
+        document.getElementById('birthDateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const birthDate = document.getElementById('birthDate').value;
+            const errorDiv = document.getElementById('errorMessage');
+            const resultsDiv = document.getElementById('results');
+            
+            try {
+                const stats = calculateDaysLived(birthDate);
+                
+                // Hide error message
+                errorDiv.classList.remove('show');
+                
+                // Update results
+                document.getElementById('daysLived').textContent = formatNumber(stats.days);
+                document.getElementById('secondsLived').textContent = formatNumber(stats.seconds);
+                document.getElementById('yearsLived').textContent = stats.years.toFixed(1);
+                document.getElementById('weeksLived').textContent = formatNumber(stats.weeks);
+                document.getElementById('hoursLived').textContent = formatNumber(stats.hours);
+                document.getElementById('minutesLived').textContent = formatNumber(stats.minutes);
+                
+                // Show results
+                resultsDiv.classList.add('show');
+                
+            } catch (error) {
+                // Show error message
+                errorDiv.textContent = error.message;
+                errorDiv.classList.add('show');
+                resultsDiv.classList.remove('show');
+            }
+        });
+
+        // Initialize the page
+        displayCurrentDate();
+        
+        // Set maximum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('birthDate').setAttribute('max', today);
+    </script>
+</body>
+</html>
